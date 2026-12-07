@@ -2,8 +2,75 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2QSVCNRV02"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-2QSVCNRV02');
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Santiago Bocel</title>
+<title>Santiago Bocel | Desarrollador Full-Stack en Guatemala</title>
+<meta name="description" content="Portafolio de Santiago Bocel, desarrollador full-stack en Guatemala: WordPress, WooCommerce, Laravel, Docker, SEO técnico y agentes con IA para empresas.">
+<meta name="author" content="Santiago Bocel">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://santiagobocel.github.io/">
+<meta name="theme-color" content="#06222e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306222e'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' fill='%23dff1f7' text-anchor='middle'%3ESB%3C/text%3E%3Ccircle cx='51' cy='13' r='6' fill='%23ff2e7e'/%3E%3C/svg%3E">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="es_GT">
+<meta property="og:site_name" content="Santiago Bocel">
+<meta property="og:title" content="Santiago Bocel | Desarrollador Full-Stack en Guatemala">
+<meta property="og:description" content="Portafolio de Santiago Bocel, desarrollador full-stack en Guatemala: WordPress, WooCommerce, Laravel, Docker, SEO técnico y agentes con IA para empresas.">
+<meta property="og:url" content="https://santiagobocel.github.io/">
+<meta property="og:image" content="https://santiagobocel.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Santiago Bocel, desarrollador full-stack en Guatemala">
+<meta property="profile:first_name" content="Santiago">
+<meta property="profile:last_name" content="Bocel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Santiago Bocel | Desarrollador Full-Stack en Guatemala">
+<meta name="twitter:description" content="Portafolio de Santiago Bocel, desarrollador full-stack en Guatemala: WordPress, WooCommerce, Laravel, Docker, SEO técnico y agentes con IA para empresas.">
+<meta name="twitter:image" content="https://santiagobocel.github.io/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://santiagobocel.github.io/#person",
+      "name": "Santiago Bocel",
+      "url": "https://santiagobocel.github.io/",
+      "image": "https://santiagobocel.github.io/og-image.png",
+      "email": "mailto:santiagobocel10@gmail.com",
+      "jobTitle": "Desarrollador Full-Stack",
+      "worksFor": {"@type": "Organization", "name": "Blue Devs", "url": "https://bluedevs.com"},
+      "address": {"@type": "PostalAddress", "addressCountry": "GT"},
+      "knowsAbout": ["WordPress", "WooCommerce", "Laravel", "PHP", "Docker", "SEO técnico", "Schema.org", "REST API", "Odoo", "Agentes con IA"],
+      "sameAs": ["https://www.linkedin.com/in/santiago-bocel-a1b261213/", "https://github.com/SantiagoBocel"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://santiagobocel.github.io/#website",
+      "url": "https://santiagobocel.github.io/",
+      "name": "Santiago Bocel",
+      "inLanguage": "es",
+      "publisher": {"@id": "https://santiagobocel.github.io/#person"}
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://santiagobocel.github.io/#profile",
+      "url": "https://santiagobocel.github.io/",
+      "name": "Santiago Bocel | Desarrollador Full-Stack en Guatemala",
+      "description": "Portafolio de Santiago Bocel, desarrollador full-stack en Guatemala: WordPress, WooCommerce, Laravel, Docker, SEO técnico y agentes con IA para empresas.",
+      "inLanguage": "es",
+      "isPartOf": {"@id": "https://santiagobocel.github.io/#website"},
+      "mainEntity": {"@id": "https://santiagobocel.github.io/#person"}
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -364,6 +431,7 @@ filters.addEventListener("click",e=>{
   const f=b.dataset.f;
   filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
   grid.querySelectorAll(".case").forEach(a=>{a.hidden=!(f==="all"||a.dataset.layer===f)});
+  window.gtag&&gtag("event","filter_cases",{layer:f});
 });
 document.getElementById("stack").addEventListener("click",e=>{
   const a=e.target.closest(".pin");if(!a)return;
@@ -372,7 +440,7 @@ document.getElementById("stack").addEventListener("click",e=>{
 
 document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("click",async()=>{
   const t=document.getElementById(btn.dataset.copy).textContent;
-  try{await navigator.clipboard.writeText(t);btn.textContent="Copiado"}catch(err){btn.textContent="Selecciona y copia"}
+  try{await navigator.clipboard.writeText(t);btn.textContent="Copiado";window.gtag&&gtag("event","copy_email",{method:"button"})}catch(err){btn.textContent="Selecciona y copia"}
   setTimeout(()=>{btn.textContent="Copiar"},1800);
 }));
 }
