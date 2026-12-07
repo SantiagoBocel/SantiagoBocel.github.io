@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santiago Bocel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a developer showing real work to future employers and clients
+   IDEA a technical stack drawing: the layers a request crosses, from content down to the server
+   PICTURE stacked slabs (SEO, WordPress, Laravel/APIs, Docker) with the projects pinned to the layer they touched
+   COLOUR ice ground, deep ink, hot pink accent on one thing per section; night = ink ground
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT laptop: title band across the top, stack picture full width beneath; phone: title, stack, cases */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f3f8);--soft:light-dark(#3b5a66,#9fc0cc);--card:light-dark(#ffffff,#0c3242);--line:light-dark(#b7d9e4,#1d4b5c);--deep:light-dark(#06222e,#021821);--pink:#ff2e7e;--on-deep:#e4f3f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;min-height:60px}
+nav .me{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;padding:10px 10px;border-radius:8px;font-size:15px;color:var(--soft)}
+nav .links a:hover{color:var(--ink);background:var(--card)}
+</style>
+<nav aria-label="Principal"><div class="wrap">
+  <a class="me" href="#inicio">Santiago Bocel</a>
+  <div class="links">
+    <a href="#casos">Casos</a><a href="#agentes">Agentes</a><a href="#habilidades">Habilidades</a><a href="#aprendizajes">Aprendizajes</a><a href="#contacto">Contacto</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,72px)}
+.hero h1 b{font-weight:700}
+.lede{font-size:18px;color:var(--soft);margin:18px 0 0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.facts strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:19px}
+.facts span{font-size:14px;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:820px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero" id="inicio"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Desarrollador full-stack. <b>De la meta description al contenedor Docker.</b></h1>
+      <p class="lede">En Blue Devs, agencia digital en Guatemala, construyo y mantengo sitios para empresas de energía, retail, educación, servicios legales e industria: plugins de WordPress, APIs, servidores, integraciones y SEO técnico.</p>
+      <div class="cta"><a class="btn main" href="#casos">Ver casos de estudio</a><a class="btn" href="#contacto">Contacto</a></div>
+    </div>
+    <div class="facts">
+      <div><strong>WordPress</strong><span>Plugins, WooCommerce, Elementor, REST API</span></div>
+      <div><strong>Laravel</strong><span>Backends y sistemas institucionales</span></div>
+      <div><strong>Docker</strong><span>Portainer, MySQL, migraciones</span></div>
+      <div><strong>SEO técnico</strong><span>Yoast, schema, Search Console</span></div>
+    </div>
+  </div>
+  <p class="note">Clientes anonimizados por confidencialidad.</p>
+</div></header>
+
+<style>
+.stackband{padding-top:28px}
+.stack{display:grid;gap:10px;margin-top:8px}
+.slab{position:relative;display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);align-items:center;gap:16px;border-radius:14px;padding:16px 20px;color:var(--on-deep);box-shadow:0 8px 0 -2px rgba(0,0,0,.18)}
+.slab:nth-child(1){background:#0f6f8a;margin-inline:9% 0}
+.slab:nth-child(2){background:#0b5670;margin-inline:6% 3%}
+.slab:nth-child(3){background:#083f53;margin-inline:3% 6%}
+.slab:nth-child(4){background:#052c3b;margin-inline:0 9%}
+.slab h3{font-size:20px;color:#fff}
+.slab small{display:block;font-size:13px;color:#a9d3e0;margin-top:4px}
+.pins{display:flex;flex-wrap:wrap;gap:8px}
+.pin{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:14px;text-decoration:none;white-space:nowrap}
+.pin::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.pin:hover{background:rgba(255,255,255,.2)}
+.stackcap{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:700px){.slab{grid-template-columns:minmax(0,1fr);margin-inline:0!important;gap:10px}.pin{white-space:normal}}
+</style>
+<section class="band stackband" aria-label="Mapa del stack"><div class="wrap">
+  <div class="stack" id="stack"></div>
+  <p class="stackcap">Cada punto es un caso de estudio, ubicado en la capa del stack donde ocurrió el trabajo. Tócalo para ir al caso.</p>
+</div></section>
+
+<style>
+.casos{background:var(--card);border-block:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
+.head p{color:var(--soft);margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;scroll-margin-top:84px}
+.case[hidden]{display:none}
+.case.wide{grid-column:1/-1}
+.case.wide h3{font-size:24px}
+.case svg{width:120px;height:120px;border-radius:12px;background:var(--deep)}
+.case .tag{font-size:13px;color:var(--soft);font-weight:600}
+.case h3{margin:4px 0 10px}
+.case dl{margin:0;display:grid;gap:8px}
+.case dt{font-weight:600;font-size:14px}
+.case dd{margin:0;font-size:15px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.case:target{outline:3px solid var(--pink);outline-offset:2px}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.case{grid-template-columns:minmax(0,1fr)}.case svg{width:100%;height:120px}}
+</style>
+<section class="band casos" id="casos"><div class="wrap">
+  <div class="head">
+    <h2>Casos de estudio</h2>
+    <p>Problema, solución y lo que quedó funcionando.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filtrar casos" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.agents .lead{color:var(--soft);margin-top:12px}
+.pipe{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr) auto minmax(0,1fr);align-items:stretch;gap:12px;margin-top:28px}
+.node{border-radius:16px;padding:20px;border:1px solid var(--line);background:var(--card)}
+.node h3{font-size:19px;margin-bottom:10px}
+.node ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px;color:var(--soft)}
+.node.core{background:var(--deep);border-color:var(--deep);color:var(--on-deep)}
+.node.core h3{color:#fff}
+.node.core ul{color:#c3e2ec}
+.node.core li::before{content:"✓ ";color:var(--pink);font-weight:700}
+.arrow{align-self:center;width:40px;height:4px;background:var(--pink);position:relative;border-radius:2px}
+.arrow::after{content:"";position:absolute;right:-2px;top:-6px;border:8px solid transparent;border-left:10px solid var(--pink);border-right:0}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.ag{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.ag .src{font-size:13px;font-weight:600;color:var(--soft)}
+.ag h3{font-size:18px;margin:4px 0 8px}
+.ag p{font-size:15px;color:var(--soft);margin:0}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.rules span{font-size:14px;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+@media(max-width:900px){.pipe{grid-template-columns:minmax(0,1fr)}.arrow{justify-self:center;width:4px;height:28px}.arrow::after{right:-6px;top:auto;bottom:-4px;border:8px solid transparent;border-top:10px solid var(--pink);border-bottom:0}.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.agrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band agents" id="agentes"><div class="wrap">
+  <h2>Agentes con IA</h2>
+  <p class="lead">Construyo agentes y skills que hacen trabajo operativo real en sitios de clientes: leen documentos, toman decisiones con reglas claras y publican vía API. Todos siguen el mismo patrón.</p>
+  <div class="pipe" aria-label="Patrón de los agentes">
+    <div class="node"><h3>Fuente</h3><ul><li>PDFs del cliente</li><li>Google Drive y Docs</li><li>Hojas de control</li><li>CSV y exportaciones de GSC</li></ul></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node core"><h3>Agente</h3><ul><li>Extrae y limpia el contenido</li><li>Aplica las reglas del sitio</li><li>Detecta duplicados</li><li>Muestra vista previa y pide confirmación</li><li>Anota lo que no cuadra</li></ul></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><h3>Destino</h3><ul><li>WordPress por REST API</li><li>Elementor por MCP</li><li>WooCommerce</li><li>Informes en Word</li></ul></div>
+  </div>
+  <div class="agrid">
+    <div class="ag"><div class="src">Hoja de control → WordPress</div><h3>Blogs SEO faltantes</h3><p>Busca el sitio en la hoja de estatus, abre su documento SEO y publica los blogs que faltan, con SEO on-page y preguntas frecuentes. Funciona con Claude o Codex.</p></div>
+    <div class="ag"><div class="src">PDF → WordPress</div><h3>Publicación desde PDFs</h3><p>Separa varios estudios por archivo, descarta encabezados y números de página, les da el formato del sitio y los publica con categorías, etiquetas y SEO de Yoast.</p></div>
+    <div class="ag"><div class="src">Google Drive → WordPress</div><h3>Información pública de oficio</h3><p>Sube documentos de transparencia por numeral, año y mes sin duplicar, crea categorías nuevas cuando hace falta y registra en un documento los casos que no cuadran, con su justificación.</p></div>
+    <div class="ag"><div class="src">PDF → Elementor MCP</div><h3>FAQs en Elementor</h3><p>Relaciona cada bloque de preguntas con su página, inserta un acordeón con schema antes del CTA final y aplica las correcciones marcadas en el PDF después de confirmarlas.</p></div>
+    <div class="ag"><div class="src">Sitio fuente → CPT</div><h3>Carreras técnicas</h3><p>Lleva las carreras de un sitio educativo a un tipo de contenido personalizado en el sitio nuevo, siguiendo un documento guía en Drive.</p></div>
+    <div class="ag"><div class="src">Biblioteca de medios</div><h3>Alt text multisitio</h3><p>Skill que audita y corrige alt text y títulos en varios sitios cliente con visión de IA. Las credenciales se guardan cifradas y los sitios se registran por conversación.</p></div>
+    <div class="ag"><div class="src">GSC + Screaming Frog → Word</div><h3>Pre-informes SEO</h3><p>Convierte las exportaciones de Search Console y del rastreo en un informe .docx profesional. Lo he usado con clientes de energía, industria y consultoría.</p></div>
+    <div class="ag"><div class="src">CSV → WooCommerce</div><h3>Sincronización de stock</h3><p>Resuelve cada SKU, incluidas las variaciones por color y talla, y muestra el cambio viejo → nuevo antes de actualizar el inventario.</p></div>
+    <div class="ag"><div class="src">Yoast + Search Console</div><h3>Auditoría on-page</h3><p>Revisa H1, títulos, metas y schema de las páginas indexables, detecta canibalización y aplica las correcciones aprobadas.</p></div>
+  </div>
+  <div class="rules" aria-label="Principios">
+    <span>Credenciales en .env, nunca en el código</span><span>Versionado en GitHub</span><span>Agnóstico al modelo</span><span>Nada se escribe sin vista previa</span><span>Cero duplicados</span>
+  </div>
+</div></section>
+
+<style>
+.skills .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
+.skills h3{font-size:19px;padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:12px}
+.skills ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.skills li{font-size:15px;padding-left:16px;position:relative}
+.skills li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;background:var(--pink);border-radius:2px}
+@media(max-width:900px){.skills .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.skills .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band skills" id="habilidades"><div class="wrap">
+  <h2>Habilidades</h2>
+  <div class="cols">
+    <div><h3>WordPress y WooCommerce</h3><ul>
+      <li>Plugins a medida: CPTs, taxonomías, AJAX, shortcodes</li>
+      <li>Lógica de cupones, envíos y checkout en WooCommerce</li>
+      <li>Elementor y su almacenamiento interno</li>
+      <li>REST API y Application Passwords</li>
+      <li>WP-CLI y despliegue con Code Snippets</li>
+    </ul></div>
+    <div><h3>Backend</h3><ul>
+      <li>Laravel: configuración, CORS, caché de artisan</li>
+      <li>APIs en Flask contra SQL Server</li>
+      <li>Integraciones JSON-RPC con Odoo</li>
+      <li>CRM vía hooks de WPForms</li>
+      <li>MySQL y procedimientos almacenados</li>
+    </ul></div>
+    <div><h3>Infraestructura</h3><ul>
+      <li>Docker y Portainer</li>
+      <li>Migración de stacks entre servidores</li>
+      <li>Diagnóstico de caídas: CPU, php-fpm, swap</li>
+      <li>Entornos de producción, desarrollo y pruebas</li>
+      <li>Git con remotos en GitHub y GitLab</li>
+    </ul></div>
+    <div><h3>SEO técnico</h3><ul>
+      <li>Auditorías on-page: H1, títulos, metas</li>
+      <li>Schema.org: LocalBusiness, Service, FAQ</li>
+      <li>Search Console, GA4 y Screaming Frog</li>
+      <li>Sitemaps, noindex y canibalización</li>
+      <li>Estrategia de contenido por pilares</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<style>
+.learn{background:var(--deep);color:var(--on-deep)}
+.learn h2{color:#fff}
+.learn .intro{color:#a9d3e0;margin-top:12px}
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.lesson{border-top:3px solid var(--pink);padding-top:14px}
+.lesson h3{color:#fff;font-size:19px;margin-bottom:8px}
+.lesson p{color:#c3e2ec;font-size:15px;margin:0}
+@media(max-width:900px){.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.lessons{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band learn" id="aprendizajes"><div class="wrap">
+  <h2>Lo que aprendí en producción</h2>
+  <p class="intro">Lecciones que no venían en la documentación y que ahora reviso primero.</p>
+  <div class="lessons">
+    <div class="lesson"><h3>Elementor guarda dos copias</h3><p>Corregir post_content no basta: el texto también vive en _elementor_data, y después hay que limpiar la caché de Elementor y del hosting.</p></div>
+    <div class="lesson"><h3>Un # puede cortar una contraseña</h3><p>En un .env, un # sin comillas se lee como comentario. Una migración falló por eso y por un .env que no estaba donde Laravel lo buscaba.</p></div>
+    <div class="lesson"><h3>El alt text se congela</h3><p>Las imágenes insertadas como bloque guardan su alt en el contenido. Cambiarlo en la biblioteca de medios no actualiza donde ya se usó.</p></div>
+    <div class="lesson"><h3>Las caídas dejan rastro</h3><p>CPU de MySQL saturada, workers de php-fpm en exceso y swap agotado cuentan la historia. Medir antes de reiniciar.</p></div>
+    <div class="lesson"><h3>Los firewalls engañan</h3><p>Un 403 en /users/me puede ser endurecimiento del servidor, no credenciales malas. Verificar con otro endpoint autenticado.</p></div>
+    <div class="lesson"><h3>Vista previa antes de escribir</h3><p>Toda automatización que toca un sitio en vivo muestra el cambio viejo → nuevo y evita duplicados antes de aplicar nada.</p></div>
+  </div>
+</div></section>
+
+<style>
+.contact .box{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,48px)}
+.contact p{color:var(--soft)}
+.ways{display:grid;gap:10px}
+.way{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.way span{font-size:14px;color:var(--soft)}
+.way a,.way b{font-weight:600;overflow-wrap:anywhere;text-align:right}
+.copy{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;flex:none}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:760px){.contact .box{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contacto"><div class="wrap">
+  <div class="box">
+    <div>
+      <h2>¿Trabajamos juntos?</h2>
+      <p style="margin-top:14px">Busco proyectos donde haya que unir varias capas: un sitio, su backend, el servidor donde corre y cómo lo encuentra Google.</p>
+    </div>
+    <div class="ways">
+      <div class="way"><div><span>Correo</span><br><b id="mail">santiagobocel10@gmail.com</b></div><button class="copy" type="button" data-copy="mail">Copiar</button></div>
+      <div class="way"><div><span>LinkedIn</span><br><a href="https://www.linkedin.com/in/santiago-bocel-a1b261213/">linkedin.com/in/santiago-bocel</a></div></div>
+      <div class="way"><div><span>GitHub</span><br><a href="https://github.com/SantiagoBocel">github.com/SantiagoBocel</a></div></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Santiago Bocel · Guatemala</span><span>Experiencia en Blue Devs</span></div></footer>
+
+<script>
+{
+const layers=[
+  {id:"seo",name:"Contenido y SEO",sub:"Yoast, schema, Search Console"},
+  {id:"wp",name:"WordPress",sub:"Plugins, WooCommerce, Elementor"},
+  {id:"api",name:"APIs e integraciones",sub:"Laravel, Flask, Odoo, REST"},
+  {id:"infra",name:"Servidores",sub:"Docker, Portainer, MySQL"}
+];
+const cases=[
+  {id:"erp",layer:"api",wide:true,short:"ERP en Laravel",tag:"ERP · Laravel · Docker",title:"Módulos para un ERP a medida",
+   prob:"Una empresa opera su gestión interna en una plataforma ERP propia, hecha en Laravel, y necesitaba nuevas funciones sin arriesgar la operación diaria.",
+   sol:"Desarrollo sobre una infraestructura Docker con entornos separados de producción, desarrollo y pruebas, y llevo copias de la base de producción a desarrollo para trabajar con datos reales. Mi módulo más reciente concilia las tarjetas de crédito empresariales, con submódulos en quetzales y en dólares y un resumen de conciliación.",
+   res:"Funciones nuevas que se prueban con datos reales antes de llegar a producción, sin tocar el entorno que usa la empresa.",
+   chips:["Laravel","PHP","MySQL","Docker","Entornos prod/dev/test"],art:"ledger"},
+  {id:"alt-ia",layer:"wp",short:"Alt text con IA",tag:"Plugin propio · WordPress",title:"Alt text y títulos de imágenes generados con IA",
+   prob:"Muchos sitios cliente tenían cientos de imágenes sin alt text ni título, algo que perjudica el SEO y la accesibilidad. En uno de ellos, un vivero, 431 de 676 imágenes no tenían alt.",
+   sol:"Construí un plugin reutilizable entre clientes que usa la API de visión de Claude para describir cada imagen, más una herramienta de auditoría que trabaja por lotes vía REST API.",
+   res:"Un proceso repetible que audita y corrige la biblioteca de medios por lotes, con revisión antes de guardar.",
+   chips:["PHP","WordPress","Claude API","REST API"],art:"eye"},
+  {id:"caida",layer:"infra",short:"Caída de e-commerce",tag:"Incidente · Servidor",title:"Diagnóstico de la caída de una tienda en línea",
+   prob:"La tienda WooCommerce de una cadena de belleza dejó de responder en producción.",
+   sol:"Revisé los recursos del servidor: CPU de MySQL saturada, 121 workers de php-fpm y la memoria swap agotada. Con eso identifiqué la causa y los ajustes necesarios.",
+   res:"El sitio volvió a operar y el caso quedó documentado como análisis de fracaso, con lo que se debe vigilar para que no se repita.",
+   chips:["MySQL","php-fpm","Linux","WooCommerce"],art:"pulse"},
+  {id:"puntos",layer:"api",short:"API de puntos",tag:"Backend · Docker",title:"API de puntos de lealtad en Docker",
+   prob:"La tienda en línea tenía que mostrar los puntos de cada cliente, pero el saldo vive en el SQL Server interno de la empresa.",
+   sol:"Mantengo una API en Flask, dentro de un contenedor Docker, que consulta el SQL Server y sincroniza el saldo con WooCommerce. El sitio solo muestra el saldo, no lo guarda.",
+   res:"Una sola fuente de verdad para los puntos, con la web desacoplada del sistema interno.",
+   chips:["Python","Flask","SQL Server","Docker"],art:"coins"},
+  {id:"odoo",layer:"api",short:"WPForms a Odoo",tag:"Integración · CRM",title:"Formularios web que llegan directo al CRM",
+   prob:"Una firma legal recibía registros de un evento en WordPress y los pasaba a mano a Odoo.",
+   sol:"Escribí una integración PHP que envía cada registro de WPForms a Odoo CRM v19 por JSON-RPC, asignando la empresa y el equipo de ventas correctos. También documenté el manual paso a paso.",
+   res:"Cada registro entra al CRM como oportunidad sin copiar datos a mano.",
+   chips:["PHP","Odoo","JSON-RPC","WPForms"],art:"flow"},
+  {id:"migracion",layer:"infra",short:"Migración Laravel",tag:"Infraestructura · Laravel",title:"Migración de un stack Laravel entre servidores",
+   prob:"Un sistema de backoffice en Laravel con MySQL 5.7 y phpMyAdmin tenía que moverse a otro servidor sin perder nada.",
+   sol:"Migré el stack con Portainer y resolví tres fallas ocultas: un .env en la ruta equivocada, una contraseña truncada por un # y dominios fijos dentro de los assets compilados.",
+   res:"El sistema quedó corriendo en el servidor nuevo, con la ruta correcta documentada para los comandos de artisan.",
+   chips:["Laravel","Docker","Portainer","MySQL"],art:"boxes"},
+  {id:"schema",layer:"seo",short:"Schema y SEO técnico",tag:"SEO técnico",title:"Datos estructurados y limpieza de índice",
+   prob:"El sitio de un vivero no tenía schema de sus sucursales ni de sus servicios, y una taxonomía interna del tema aparecía en el sitemap.",
+   sol:"Agregué LocalBusiness para 3 sucursales, con coordenadas y horarios reales, y Service para 6 páginas de servicio. También saqué la taxonomía del índice y del sitemap de Yoast.",
+   res:"Datos estructurados verificados en vivo sin duplicados, y un sitemap limpio.",
+   chips:["Schema.org","Yoast","PHP","Search Console"],art:"pin"},
+  {id:"envios",layer:"wp",short:"Plugin de envíos",tag:"Plugin · WooCommerce",title:"Selectores de envío que volvieron a funcionar",
+   prob:"En un plugin de envíos para WooCommerce en Guatemala, los selectores de departamento y municipio aparecían vacíos en el checkout.",
+   sol:"Encontré que la sincronización no interpretaba bien la respuesta de la API de la transportista y guardaba listas vacías. Corregí el parseo y rehíce la sincronización desde el administrador.",
+   res:"Los clientes vuelven a elegir su destino y el plugin quedó documentado en un manual.",
+   chips:["PHP","WooCommerce","API REST","AJAX"],art:"pin2"},
+  {id:"auditoria",layer:"seo",short:"Auditorías on-page",tag:"SEO técnico",title:"Auditorías on-page aplicadas con aprobación",
+   prob:"Sitios de clientes con títulos largos, metas vacías, H1 repetidos y páginas que competían por la misma búsqueda.",
+   sol:"Audité H1, frases clave, títulos de 60 caracteres como máximo y metas de 140 a 160, crucé los datos con Search Console para encontrar canibalización y apliqué las correcciones aprobadas por REST.",
+   res:"Correcciones on-page aplicadas en sitios de servicios legales, industria y turismo.",
+   chips:["Yoast","Search Console","Screaming Frog","REST API"],art:"bars"}
+];
+const arts={
+  eye:'<ellipse cx="60" cy="60" rx="40" ry="24" fill="none" stroke="#7fd0e6" stroke-width="5"/><circle cx="60" cy="60" r="14" fill="#ff2e7e"/><circle cx="66" cy="54" r="4" fill="#fff"/>',
+  pulse:'<polyline points="10,64 34,64 44,34 56,90 68,48 76,64 110,64" fill="none" stroke="#ff2e7e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><line x1="10" y1="96" x2="110" y2="96" stroke="#1d4b5c" stroke-width="3"/>',
+  coins:'<ellipse cx="60" cy="86" rx="30" ry="9" fill="#0f6f8a"/><rect x="30" y="66" width="60" height="20" fill="#0f6f8a"/><ellipse cx="60" cy="66" rx="30" ry="9" fill="#7fd0e6"/><rect x="30" y="46" width="60" height="20" fill="#0b5670"/><ellipse cx="60" cy="46" rx="30" ry="9" fill="#ff2e7e"/>',
+  flow:'<rect x="12" y="44" width="34" height="32" rx="6" fill="#7fd0e6"/><rect x="74" y="44" width="34" height="32" rx="6" fill="#ff2e7e"/><path d="M48 60h22" stroke="#e4f3f8" stroke-width="5" stroke-linecap="round"/><path d="M62 52l9 8-9 8" fill="none" stroke="#e4f3f8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+  boxes:'<rect x="14" y="40" width="40" height="40" rx="5" fill="#0f6f8a"/><rect x="66" y="40" width="40" height="40" rx="5" fill="#ff2e7e"/><path d="M34 30 Q60 6 86 30" fill="none" stroke="#7fd0e6" stroke-width="4" stroke-dasharray="6 6"/><path d="M80 24l7 7-9 3" fill="none" stroke="#7fd0e6" stroke-width="4"/>',
+  pin:'<path d="M60 98 C40 72 34 60 34 48 a26 26 0 0 1 52 0 c0 12-6 24-26 50z" fill="#ff2e7e"/><circle cx="60" cy="48" r="10" fill="#06222e"/><ellipse cx="60" cy="102" rx="20" ry="5" fill="#1d4b5c"/>',
+  stack:'<rect x="24" y="74" width="72" height="16" rx="4" fill="#0f6f8a"/><rect x="24" y="54" width="72" height="16" rx="4" fill="#0b5670"/><rect x="24" y="34" width="72" height="16" rx="4" fill="#7fd0e6"/><path d="M60 8v20" stroke="#ff2e7e" stroke-width="5" stroke-linecap="round"/><path d="M52 20l8 8 8-8" fill="none" stroke="#ff2e7e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+  pin2:'<path d="M18 86 L60 30 L102 86 Z" fill="#0b5670"/><path d="M40 86 L60 58 L80 86 Z" fill="#7fd0e6"/><circle cx="60" cy="40" r="9" fill="#ff2e7e"/><line x1="12" y1="92" x2="108" y2="92" stroke="#1d4b5c" stroke-width="4"/>',
+  ledger:'<rect x="20" y="18" width="80" height="84" rx="6" fill="#0b5670"/><rect x="30" y="32" width="36" height="7" rx="3" fill="#7fd0e6"/><rect x="30" y="50" width="60" height="5" rx="2" fill="#1d4b5c"/><rect x="30" y="62" width="60" height="5" rx="2" fill="#1d4b5c"/><rect x="30" y="74" width="60" height="5" rx="2" fill="#1d4b5c"/><circle cx="86" cy="88" r="14" fill="#ff2e7e"/><path d="M79 88l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  bars:'<rect x="20" y="70" width="16" height="30" rx="3" fill="#0b5670"/><rect x="44" y="52" width="16" height="48" rx="3" fill="#0f6f8a"/><rect x="68" y="38" width="16" height="62" rx="3" fill="#7fd0e6"/><rect x="92" y="20" width="16" height="80" rx="3" fill="#ff2e7e"/>'
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("stack").innerHTML=layers.map(l=>`<div class="slab"><div><h3>${esc(l.name)}</h3><small>${esc(l.sub)}</small></div><div class="pins">${cases.filter(c=>c.layer===l.id).map(c=>`<a class="pin" href="#${c.id}">${esc(c.short)}</a>`).join("")+(l.id==="wp"?`<a class="pin" href="#agentes">Agentes con IA</a>`:"")}</div></div>`).join("");
+
+const grid=document.getElementById("grid");
+grid.innerHTML=cases.map(c=>`<article class="case${c.wide?" wide":""}" id="${c.id}" data-layer="${c.layer}">
+  <svg viewBox="0 0 120 120" aria-hidden="true">${arts[c.art]}</svg>
+  <div><div class="tag">${esc(c.tag)}</div><h3>${esc(c.title)}</h3>
+  <dl><div><dt>Problema</dt><dd>${esc(c.prob)}</dd></div><div><dt>Solución</dt><dd>${esc(c.sol)}</dd></div><div><dt>Resultado</dt><dd>${esc(c.res)}</dd></div></dl>
+  <div class="chips">${c.chips.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></article>`).join("");
+
+const filters=document.getElementById("filters");
+const opts=[{id:"all",name:"Todos"}].concat(layers);
+filters.innerHTML=opts.map(o=>`<button type="button" id="f-${o.id}" data-f="${o.id}" aria-pressed="${o.id==="all"}">${esc(o.name)}</button>`).join("");
+filters.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const f=b.dataset.f;
+  filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  grid.querySelectorAll(".case").forEach(a=>{a.hidden=!(f==="all"||a.dataset.layer===f)});
+});
+document.getElementById("stack").addEventListener("click",e=>{
+  const a=e.target.closest(".pin");if(!a)return;
+  filters.querySelector('[data-f="all"]').click();
+});
+
+document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("click",async()=>{
+  const t=document.getElementById(btn.dataset.copy).textContent;
+  try{await navigator.clipboard.writeText(t);btn.textContent="Copiado"}catch(err){btn.textContent="Selecciona y copia"}
+  setTimeout(()=>{btn.textContent="Copiar"},1800);
+}));
+}
+</script>
+</body>
+</html>
